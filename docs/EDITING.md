@@ -148,7 +148,7 @@ npm run test:e2e
 
 ### Colour
 
-The site is dark only. The ground is `#080A0E`. Cyan is the accent. Brass is for a status that needs a second meaning, such as "with the editor", and for the research-focus label. Do not add a purple gradient or a second theme. Text must reach 4.5:1 against its background. Large text may use 3:1. The blue-to-red scale in the 3D viewer is a data scale.
+The site is dark only. The ground is `#0A121C`. Cyan is the accent. Brass is for a status that needs a second meaning, such as "with the editor", for the research-focus label, and for the seismic height change on the hero shell. Do not add a purple gradient or a second theme. Text must reach 4.5:1 against its background. Large text may use 3:1. The blue-to-red scale in the 3D viewer is a data scale.
 
 ### Code marks
 

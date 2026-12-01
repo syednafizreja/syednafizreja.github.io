@@ -96,7 +96,7 @@ test('the site stays dark with no theme switch', async ({ page }) => {
   const scheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
   expect(scheme).toContain('dark');
   const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  expect(bg).toBe('rgb(8, 10, 14)');
+  expect(bg).toBe('rgb(10, 18, 28)');
 });
 
 test('back-to-top control appears after scrolling and returns to the top', async ({ page }) => {

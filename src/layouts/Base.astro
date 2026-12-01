@@ -78,13 +78,13 @@ const ld = [person, ...jsonLd];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style is:inline>html{background:#080A0E;color-scheme:dark}</style>
+    <style is:inline>html{background:#0A121C;color-scheme:dark}</style>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#080A0E" />
+    <meta name="theme-color" content="#0A121C" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
@@ -116,6 +116,7 @@ const ld = [person, ...jsonLd];
         <slot />
       ) : (
         <>
+          <canvas class="site-field" data-field aria-hidden="true"></canvas>
           <a class="skip" href="#main">Skip to content</a>
           <Header />
           <main id="main" tabindex="-1">
@@ -132,6 +133,7 @@ const ld = [person, ...jsonLd];
     <script>
       import '../scripts/site';
       import '../scripts/cursor';
+      import '../scripts/field';
       import '../scripts/mesh';
     </script>
   </body>
