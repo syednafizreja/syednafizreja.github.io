@@ -1,27 +1,34 @@
 ---
 import { site } from '../../lib/site';
 import { home } from '../../lib/home';
+import cell from '../../assets/models/shellform-cell.json';
 
 interface Props {
   index?: string;
 }
 const { kicker, headline, focus, primary, secondary, tertiary } = home.hero;
 const lines = headline.split('\n');
+const span = Number.isInteger(cell.span_m) ? cell.span_m.toFixed(0) : String(cell.span_m);
+const rise = cell.rise_ratio.toFixed(2);
+const sa = String(cell.sa_g);
+const supports = cell.supports === 'corners' ? 'corner supports' : cell.supports === 'edges' ? 'edge supports' : cell.supports;
 ---
 
 <section class="hero" id="home" aria-labelledby="hero-h">
-  <canvas class="mesh" data-mesh aria-hidden="true"></canvas>
-  <p class="hud" data-hud aria-hidden="true">
-    <span data-hud-uv>u 0.00   v 0.00</span>
-    <span data-hud-k>z 0.000</span>
-    <span data-hud-n>N 0</span>
-  </p>
-  <p class="mesh-note">Hyperbolic-paraboloid sketch.<br />Not a calculated result.</p>
-  <div class="wrap studio">
-    <div class="hero-copy">
+  <div class="hero-stage">
+    <div class="hero-lead">
       <p class="kicker"><span class="cm" aria-hidden="true">#</span>{site.name}</p>
       <p class="hero-kicker">{kicker}</p>
       <h1 id="hero-h" class="statement">{lines.map((line) => <span class="line">{line}</span>)}</h1>
+    </div>
+    <figure class="hero-shell">
+      <canvas class="mesh" data-mesh aria-hidden="true"></canvas>
+      <figcaption>
+        <a href="/work/shellform/">ShellForm</a>. {span} m span, {supports}, rise {rise}, Sa = {sa} g.
+        The line moves from the gravity-only form to the seismic-aware form by the height change in the file. Not a time history.
+      </figcaption>
+    </figure>
+    <div class="hero-follow">
       <p class="focus"><span class="focus-label">Research focus</span>{focus}</p>
       <p class="identity">{site.currently}</p>
       <div class="cta">
