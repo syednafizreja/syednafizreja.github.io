@@ -6,7 +6,18 @@ import raw from '../data/home.json';
  * Project facts stay in the project collection. Publication records stay in the publication collection.
  * This file only chooses order, visibility, which IDs to feature, and homepage-only sentences.
  */
-const link = z.object({ label: z.string().min(1), href: z.string().min(1) });
+const link = z.object({
+  label: z.string().min(1),
+  href: z.string().refine((value) => {
+    if (value.startsWith('/') && !value.startsWith('//')) return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' || url.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }, 'Link must be a site path or an http(s) URL'),
+});
 
 export const SECTION_IDS = ['hero', 'map', 'work', 'method', 'outputs', 'tools', 'about'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];

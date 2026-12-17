@@ -23,16 +23,18 @@ const { index = '06' } = Astro.props;
         <p class="lede">{site.bio}</p>
         {home.about.lines.map((line) => <p class="about-line">{line}</p>)}
       </div>
-      <ul class="about-links">
-        <li><a href="/about/">About</a></li>
-        <li><a href="/cv/">CV</a></li>
-        <li><a href="/education/">Education</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><Email /></li>
-        <li><a href={links.github} rel="me">GitHub</a></li>
-        <li><a href={links.linkedin} rel="me">LinkedIn</a></li>
-        <li><a href={links.orcid} rel="me">ORCID</a></li>
-      </ul>
+      <div class="about-rail">
+        <ul class="about-links">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/cv/">CV</a></li>
+          <li><a href="/education/">Education</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><Email /></li>
+          <li><a href={links.github} rel="me">GitHub</a></li>
+          <li><a href={links.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href={links.orcid} rel="me">ORCID</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

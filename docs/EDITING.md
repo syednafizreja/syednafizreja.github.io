@@ -161,7 +161,7 @@ The ShellForm viewer reads `src/assets/models/shellform-cell.json`, written by `
 ### Rules the content follows
 
 - Every number comes from a repository, a report, or a paper, and its source is named in `basis` or in the text.
-- Grades, GPA, and averages stay off the site. The privacy test in `tests/site.spec.ts` rejects withheld tokens. The comment in the test shows how to add a hash.
+- Grades, GPA, and averages stay off the site. The privacy test rejects those words, phone numbers, and long ID-like numbers. Do not put a private name, number, or a hash or encoding of one into the repository, including the test.
 - No phone numbers or street addresses. Email stays split.
 - The former employer is described only as "precision manufacturing".
 - Numerical verification is not full-scale experimental validation. Say which one a result is.

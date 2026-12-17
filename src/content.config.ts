@@ -27,17 +27,17 @@ const projects = defineCollection({
       validation: z.object({ benchmark: z.string(), metric: z.string(), value: z.string() }).optional(),
       evidence: z
         .object({
-          repo: z.url().optional(),
+          repo: z.httpUrl().optional(),
           tag: z.string().optional(),
           doi: z.string().optional(),
-          report: z.url().optional(),
-          live: z.url().optional(),
+          report: z.httpUrl().optional(),
+          live: z.httpUrl().optional(),
           tests: z.string().optional(),
           licence: z.string().optional(),
         })
         .default({}),
       related: z.array(z.string()).default([]),
-      card_links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+      card_links: z.array(z.object({ label: z.string(), href: z.httpUrl() })).default([]),
       brief: z
         .object({
           finding: z.string(),
@@ -61,12 +61,12 @@ const publications = defineCollection({
     issue: z.string().optional(),
     pages: z.string().optional(),
     doi: z.string().optional(),
-    url: z.url().optional(),
+    url: z.httpUrl().optional(),
     status: z.enum(['published', 'submitted', 'under-review', 'with-editor', 'in-preparation', 'preprint']),
     type: z.enum(['journal', 'manuscript', 'report']),
     when: z.string().optional(),
     manuscript_id: z.string().optional(),
-    code: z.url().optional(),
+    code: z.httpUrl().optional(),
     scope: z.string().max(1600).optional(),
     note: z.string().optional(),
     project: z.string().optional(),

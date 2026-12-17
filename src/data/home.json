@@ -8,7 +8,7 @@
     { "id": "tools", "enabled": true },
     { "id": "about", "enabled": true }
   ],
-  "featured": ["diagrid-seismic-opt", "shellform", "stress-line-ribs", "shellbench"],
+  "featured": ["diagrid-seismic-opt", "stress-line-ribs", "shellform", "shellbench"],
   "publicationLimit": 8,
   "hero": {
     "kicker": "Computational research studio",
@@ -44,7 +44,7 @@
   },
   "work": {
     "heading": "Selected work",
-    "lede": "A superelastic NiTi diagrid, a form-found shell, stress-line ribs that lost an equal-volume buckling comparison, and a shell floor read as a whole building."
+    "lede": "A superelastic NiTi diagrid, stress-line ribs that lost an equal-volume buckling comparison, a form-found shell, and a shell floor read as a whole building."
   },
   "method": {
     "heading": "How a result is earned",

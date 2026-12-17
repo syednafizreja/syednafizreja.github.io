@@ -107,7 +107,7 @@ const ld = [person, ...jsonLd];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld).replaceAll('<', '\\u003c')} />
     <slot name="head" />
   </head>
   <body>

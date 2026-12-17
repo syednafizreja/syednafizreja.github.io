@@ -13,19 +13,9 @@ for (const path of pages) {
   });
 }
 
-// Private strings that must never appear, stored encoded so they are not in the source.
-const PRIVATE = ['RGVuY28=', 'Kzg2', 'c25yaGFzaWI='].map((b) => Buffer.from(b, 'base64').toString());
-// exact findings and grades are kept off the public pages (the CV sent to professors carries them)
-import { createHash } from 'node:crypto';
-
-// Results and grades kept off the public site. Values are stored only as hashes (first 16 hex of SHA-256, whitespace removed),
-// so this public file does not repeat them. To add one: node -e "console.log(require('crypto').createHash('sha256').update('VALUE'.replace(/\s+/g,'')).digest('hex').slice(0,16))"
-const WITHHELD_WORDS = ['GPA', 'weighted average'];
-const WITHHELD_HASHES = new Set(['87db912ff0dc7aa4', '6e960221dab9d17d', '37a9d6f9ed8e5f79', 'd415896c53b1bcae', '1c5a938863b97ec5', 'fb0c0be1d2128c58', 'd46f9ee841b910aa', '8469980bcf39d434', '422361409165f1db', '06a688643b42bb5a']);
-const h = (s: string) => createHash('sha256').update(s.replace(/\s+/g, '')).digest('hex').slice(0, 16);
-// number-like tokens such as 1,234 / 12.5 / 12.5 % / 3.0 m³ / 50/100 / 3 of 4; each is checked whole and as the bare number
-const withheldIn = (text: string) =>
-  [...text.matchAll(/\d[\d,]*(?:\.\d+)?(?:\s*(?:%|m³|\/\s*100|of\s+\d+))?/g)].flatMap((m) => [m[0], m[0].match(/^[\d,.]+/)![0]]).filter((t) => WITHHELD_HASHES.has(h(t)));
+// Do not store a private name, phone number, grade, or a hash or encoding of one in this file.
+// This repository is public. A short value can be recovered from either.
+const PRIVATE_TEXT = [/\bGPA\b/i, /weighted average/i, /\+\d[\d\s().-]{6,}\d/, /\b\d{10,}\b/];
 
 test('no visible draft markers or private details', async ({ page }) => {
   test.setTimeout(90_000);
@@ -34,10 +24,7 @@ test('no visible draft markers or private details', async ({ page }) => {
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { if (d instanceof HTMLDetailsElement) d.open = true; }));
     const text = await page.locator('body').innerText();
     expect(text, path).not.toMatch(/\bTODO\b|\bDRAFT\b|lorem ipsum/);
-
-    for (const word of PRIVATE) expect(text.includes(word), `${path}: private detail`).toBe(false);
-    for (const word of WITHHELD_WORDS) expect(text.includes(word), `${path}: grade wording`).toBe(false);
-    expect(withheldIn(text), `${path}: exact result or grade`).toEqual([]);
+    for (const pattern of PRIVATE_TEXT) expect(text, path).not.toMatch(pattern);
   }
 });
 
@@ -51,6 +38,56 @@ test('mobile menu opens and closes', async ({ page }) => {
   await expect(page.locator('#site-drawer nav a')).toHaveCount(5);
   await page.keyboard.press('Escape');
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('homepage stays inside the viewport beside the sidebar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [1040, 1100, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, String(width)).toBeLessThanOrEqual(1);
+    const tops = await page.locator('.hero .cta a').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(tops).size, String(width)).toBe(1);
+  }
+});
+
+test('tablet hero actions and email stay intact', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const sizes = [[834, 1194], [1024, 768], [1180, 820], [1366, 1024]] as const;
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${width}x${height}`).toBeLessThanOrEqual(1);
+    const ctaBottom = await page.locator('.hero .cta').evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(ctaBottom, `${width}x${height}`).toBeLessThanOrEqual(height);
+    const emailHeight = await page.locator('.about-links a[href^="mailto:"]').evaluate((el) => el.getBoundingClientRect().height);
+    expect(emailHeight, `${width}x${height}`).toBeLessThan(52);
+  }
+});
+
+test('selected work reads in number order without a hole', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const sizes = [[1440, 1000, 2], [1100, 900, 2], [390, 800, 1]] as const;
+  for (const [width, height, columns] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#work');
+    const cards = await page.locator('#work .studio-card').evaluateAll((els) =>
+      els.map((el) => {
+        const card = el.getBoundingClientRect();
+        const body = el.querySelector('.studio-body')?.getBoundingClientRect();
+        return {
+          n: el.querySelector('.n')?.textContent ?? '',
+          left: Math.round(card.left),
+          empty: body ? Math.round(card.bottom - body.bottom) : 999,
+        };
+      }),
+    );
+    expect(cards.map((card) => card.n), String(width)).toEqual(['001', '002', '003', '004']);
+    expect(new Set(cards.map((card) => card.left)).size, String(width)).toBe(columns);
+    for (const card of cards) expect(card.empty, String(width)).toBeLessThan(24);
+  }
 });
 
 test('hero shell is drawn', async ({ page }) => {

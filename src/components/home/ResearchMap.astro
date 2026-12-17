@@ -30,6 +30,7 @@ const linked = (id: string) => {
           const project = linked(dir.project);
           return (
             <article class="dir">
+              <div class="dir-fit">
               <div class="dir-copy">
                 <p class="dir-index">{dir.index}</p>
                 <h3>{dir.title}</h3>
@@ -60,6 +61,7 @@ const linked = (id: string) => {
                 }
                 <figcaption>Diagram, not a calculated result.</figcaption>
               </figure>
+              </div>
             </article>
           );
         })

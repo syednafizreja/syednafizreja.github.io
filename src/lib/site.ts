@@ -13,8 +13,8 @@ const Site = z.object({
   email_domain: z.string(),
   orcid: z.string().regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/),
   github: z.string(),
-  linkedin: z.url(),
-  researchgate: z.url(),
+  linkedin: z.httpUrl(),
+  researchgate: z.httpUrl(),
   cv_pdf: z.string(),
   accent: z.enum(['oxide', 'cobalt', 'moss']),
 });

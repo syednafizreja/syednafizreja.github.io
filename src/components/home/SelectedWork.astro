@@ -41,18 +41,18 @@ const linksOf = (project: CollectionEntry<'projects'>) => {
     <p class="lede">{home.work.lede}</p>
     <ol class="picks">
       {
-        projects.map((project, i) => {
+        projects.map((project) => {
           const d = project.data;
           const shot = shotOf(project);
           const links = linksOf(project);
           return (
-            <li class:list={['studio-card', i === 0 && 'lead']}>
+            <li class="studio-card">
               <a class="shot" href={`/work/${project.id}/`}>
                 <Image
                   src={shot.src}
                   alt={shot.alt}
-                  widths={i === 0 ? [720, 1100, 1400] : [480, 720]}
-                  sizes={i === 0 ? '(min-width: 64rem) 42rem, 92vw' : '(min-width: 64rem) 22rem, 92vw'}
+                  widths={[640, 960, 1200]}
+                  sizes="(min-width: 64rem) 34rem, 92vw"
                   quality={72}
                   loading="lazy"
                   decoding="async"
